@@ -5,75 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>File Metadata Microservice</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 600px;
-      margin: 60px auto;
-      padding: 20px;
-      background: #f4f4f4;
-    }
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; padding: 20px; background: #f4f4f4; }
     h1 { color: #333; }
-    form {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
+    form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     input[type="file"] { margin: 10px 0; }
-    button {
-      background: #007bff;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 16px;
-    }
+    button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
     button:hover { background: #0056b3; }
-    #result {
-      margin-top: 20px;
-      background: white;
-      padding: 15px;
-      border-radius: 8px;
-      display: none;
-    }
   </style>
 </head>
 <body>
-
   <h1>File Metadata Microservice</h1>
   <p>Upload a file to get its metadata (name, type, size)</p>
-
-  <form id="uploadForm" enctype="multipart/form-data">
+  <form action="/api/fileanalyse" method="POST" enctype="multipart/form-data">
     <input type="file" name="upfile" id="upfile" required />
-    <br/>
+    <br/><br/>
     <button type="submit">Upload File</button>
   </form>
-
-  <div id="result">
-    <h3>Response:</h3>
-    <pre id="output"></pre>
-  </div>
-
-  <script>
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const formData = new FormData();
-      const fileInput = document.getElementById('upfile');
-      formData.append('upfile', fileInput.files[0]);
-
-      const response = await fetch('/api/fileanalyse', {
-        method: 'POST',
-        body: formData
-      });
-
-      const data = await response.json();
-
-      document.getElementById('result').style.display = 'block';
-      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
-    });
-  </script>
-
 </body>
 </html>
