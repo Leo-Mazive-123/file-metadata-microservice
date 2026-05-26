@@ -9,9 +9,8 @@ const app = express();
 app.use(cors());
 app.use(express.static('public'));
 
-// Multer config — store file in memory (we only need metadata, not to save it)
-const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+// Multer config
+const upload = multer({ storage: multer.memoryStorage() });
 
 // Serve the HTML page
 app.get('/', (req, res) => {
@@ -19,17 +18,21 @@ app.get('/', (req, res) => {
 });
 
 // File upload route
-app.post('/api/fileanalyse', upload.single('upfile'), (req, res) => {
-  const file = req.file;
+app.post('/api/fileanalyse', (req, res) => {
+  upload.single('upfile')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
 
-  if (!file) {
-    return res.status(400).json({ error: 'No file uploaded' });
-  }
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
 
-  res.json({
-    name: file.originalname,
-    type: file.mimetype,
-    size: file.size
+    res.json({
+      name: req.file.originalname,
+      type: req.file.mimetype,
+      size: req.file.size
+    });
   });
 });
 
